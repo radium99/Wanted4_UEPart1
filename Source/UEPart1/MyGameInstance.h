@@ -1,28 +1,32 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+ï»¿// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
+#include "StudentData.h"
 #include "MyGameInstance.generated.h"
 
 /**
  * 
  */
+
 UCLASS()
 class UEPART1_API UMyGameInstance : public UGameInstance
 {
 	GENERATED_BODY()
 
 public:
-	UMyGameInstance();
-	
-private:
-	// °ÔÀÓ ÀÎ½ºÅÏ½º¸¦ ÃÊ±âÈ­ÇÒ ¶§ »ç¿ëÇÏ´Â ÇÔ¼ö.
 	virtual void Init() override;
 
-private:
-	// ÇĞ±³ ÀÌ¸§ º¯¼ö.
+	// êµ¬ì¡°ì²´ì˜ ê²½ìš°, ìŠ¤íƒ ë©”ëª¨ë¦¬(í•­ìƒì€ ì•„ë‹˜)ì—ì„œ ê´€ë¦¬.
+	TArray<FStudentData> StudentsData;
+
+	// UObjectì˜ ê²½ìš° í™ì—ì„œ ë°°ì¹˜ ë° ê´€ë¦¬ë¨.
+	// TArrayì—ì„œ UObject íƒ€ì…ì„ ì‚¬ìš©í•  ë•ŒëŠ” UPROPERTYí•„ìˆ˜.
 	UPROPERTY()
-	FString SchoolName;
+	TArray<TObjectPtr<class UStudent>> Students;
+
+	TMap<int32, FString> StudentsMap;
+
 };
