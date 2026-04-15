@@ -3,3 +3,16 @@
 
 #include "Student.h"
 
+UStudent::UStudent()
+{
+	Order = -1;
+	Name = TEXT("ȫ�浿");
+}
+
+void UStudent::Serialize(FArchive& Ar)
+{
+	Super::Serialize(Ar);
+
+	Ar << Order;
+	Ar << Name;
+}

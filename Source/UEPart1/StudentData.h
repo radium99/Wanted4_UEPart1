@@ -1,39 +1,26 @@
-#pragma once
+Ôªø#pragma
 
 #include "CoreMinimal.h"
-#include "StudentData.generated.h"
 
-USTRUCT(/*BlueprintType, Atomic*/)
 struct FStudentData
 {
-	GENERATED_BODY()
-
-	FStudentData()
+	FStudentData(){}
+	FStudentData(int32 InOrder, const FString& InName)
+		:Order(InOrder), Name(InName)
 	{
-		Name = TEXT("±‚∫ª¿Ã∏ß");
-		Order = -1;
+
 	}
 
-	FStudentData(const FString& InName, int32 InOrder)
-		: Name(InName), Order(InOrder)
+	friend FArchive& operator<<(FArchive& Ar, FStudentData& InStudentData)
 	{
+		Ar << InStudentData.Order;
+		Ar << InStudentData.Name;
+
+		return Ar;
 	}
 
-	// TSetø° ªÁøÎ«œ±‚ ¿ß«— «‘ºˆ ø¿πˆ∑Œµ˘.
-	bool operator==(const FStudentData& InOther) const
-	{
-		return Order == InOther.Order
-			&& Name == InOther.Name;
-	}
+	int32 Order = -1;
+	FString Name = TEXT("ÌôçÍ∏∏Îèô");
 
-	friend FORCEINLINE uint32 GetTypeHash(const FStudentData& InStudentData)
-	{
-		return GetTypeHash(InStudentData.Order);
-	}
-
-	UPROPERTY()
-	FString Name;
-
-	UPROPERTY()
-	int32 Order;
+		
 };
