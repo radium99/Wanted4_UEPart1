@@ -4,22 +4,24 @@
 
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
+#include "Engine/StreamableManager.h"
 #include "MyGameInstance.generated.h"
 
 /**
- * 
+ *
  */
 UCLASS()
 class UEPART1_API UMyGameInstance : public UGameInstance
 {
 	GENERATED_BODY()
-	
+
 public:
 	UMyGameInstance();
 
 protected:
 	virtual void Init() override;
 
+	// 패키지 저장 함수.
 	void SaveStudentPackage() const;
 
 	// 패키지 로드 함수.
@@ -29,12 +31,19 @@ protected:
 	void LoadStudentObject() const;
 
 private:
+
 	// 패키지 이름.
 	static const FString PackageName;
-	
-	// 에셋 이름.
+
+	// 애셋 이름.
 	static const FString AssetName;
 
 	UPROPERTY()
-	TObjectPtr<class UStudent> StudentSource; // 전방 선언.
+	TObjectPtr<class UStudent> StudentSource;
+
+	// 애셋 로드에 사용할 관리자.
+	FStreamableManager StreamableManager;
+
+	// 애셋을 스트리밍 방식으로 처리할 때 필요한 핸들.
+	TSharedPtr<FStreamableHandle> Handle;
 };
